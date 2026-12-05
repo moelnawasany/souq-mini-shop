@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوق ميني | متجر إلكتروني تجريبي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <h1>🛍️ سوق ميني</h1>
+    <input id="search" type="search" placeholder="ابحث عن منتج..." aria-label="بحث">
+    <button id="cartBtn" class="cartbtn">🛒 السلة <span id="count">0</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls">
+    <div id="cats" class="cats"></div>
+    <select id="sort" aria-label="ترتيب"><option value="">الترتيب</option><option value="asc">السعر: الأقل</option><option value="desc">السعر: الأعلى</option></select>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer__head"><h2>سلة المشتريات</h2><button id="close" aria-label="إغلاق">✕</button></div>
+  <div id="items" class="items"></div>
+  <div class="drawer__foot">
+    <div class="line"><span>المجموع</span><b id="sub">0</b></div>
+    <div class="line"><span>الشحن</span><b id="ship">0</b></div>
+    <div class="line total"><span>الإجمالي</span><b id="total">0</b></div>
+    <small>شحن مجاني للطلبات فوق ٥٠٠ جنيه</small>
+    <button id="checkout" class="buy">إتمام الطلب</button>
+  </div>
+</aside>
+<div id="shade" class="shade"></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
