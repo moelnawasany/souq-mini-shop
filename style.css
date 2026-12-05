@@ -24,8 +24,8 @@ select{font:inherit;padding:7px 12px;border-radius:10px;border:2px solid var(--l
 .add{margin-top:auto;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:9px;font:inherit;font-weight:700;cursor:pointer}
 .add:hover{background:var(--pri)}
 .none{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(400px,100%);background:#fff;z-index:20;transform:translateX(-105%);transition:.3s;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.2)}
-.drawer.open{transform:none}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(400px,100%);background:#fff;z-index:20;transform:translateX(105%);visibility:hidden;transition:transform .3s,visibility .3s;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.2)}
+.drawer.open{transform:none;visibility:visible}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.3s;z-index:15}
 .shade.show{opacity:1;pointer-events:auto}
 .drawer__head{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
