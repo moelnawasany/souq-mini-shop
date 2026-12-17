@@ -12,7 +12,18 @@ const PRODUCTS = [
 ];
 const $ = s => document.querySelector(s);
 const fmt = n => n.toLocaleString("ar-EG") + " جنيه";
-let cart = JSON.parse(localStorage.getItem("cart") || "{}");
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("cart") || "{}");
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+    const clean = {};
+    for (const [id, qty] of Object.entries(raw)) {
+      if (PRODUCTS.some(p => p.id == id) && Number.isFinite(+qty) && +qty > 0) clean[id] = Math.floor(+qty);
+    }
+    return clean;
+  } catch { return {}; }
+}
+let cart = loadCart();
 let cat = "الكل", q = "", sort = "";
 
 const cats = ["الكل", ...new Set(PRODUCTS.map(p => p.c))];
@@ -53,6 +64,9 @@ function renderCart() {
   const ship = sub === 0 || sub >= 500 ? 0 : 50;
   $("#count").textContent = n; $("#sub").textContent = fmt(sub);
   $("#ship").textContent = ship ? fmt(ship) : "مجاني"; $("#total").textContent = fmt(sub + ship);
+  const remain = Math.max(0, 500 - sub);
+  $("#shipBar").style.width = Math.min(100, sub / 500 * 100) + "%";
+  $("#shipMsg").textContent = sub === 0 ? "الشحن مجاني للطلبات فوق ٥٠٠ جنيه" : remain > 0 ? `ضيف منتجات بـ ${fmt(remain)} كمان والشحن يبقى مجاني 🚚` : "مبروك! الشحن مجاني 🎉";
   $("#checkout").disabled = !n;
 }
 $("#items").onclick = e => { const b = e.target.closest("button"); if (b) change(+b.dataset.id, +b.dataset.d); };
